@@ -11,7 +11,7 @@ repositories {
 }
 
 ext {
-    mindustryVersion = 'v146'
+    mindustryVersion = 'v160'
 }
 
 dependencies {
