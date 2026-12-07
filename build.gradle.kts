@@ -35,3 +35,4 @@ tasks.jar {
         include("**")
     }
 }
+./gradlew deploy
