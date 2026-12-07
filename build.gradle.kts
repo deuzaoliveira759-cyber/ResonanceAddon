@@ -1,37 +1,37 @@
-apply plugin: "java"
+plugins {
+    java
+}
 
-version '1.0'
+version = "1.0"
 
-sourceCompatibility = 17
-targetCompatibility = 17
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
 
 repositories {
     mavenCentral()
-    maven { url "https://jitpack.io" }
+    maven { url = uri("https://jitpack.io") }
 }
 
-ext {
-    mindustryVersion = 'v160'
-}
+val mindustryVersion = "v146"
 
 dependencies {
-    compileOnly "com.github.Anuken.Arc:arc-core:$mindustryVersion"
-    compileOnly "com.github.Anuken.Mindustry:core:$mindustryVersion"
+    compileOnly("com.github.Anuken.Arc:arc-core:$mindustryVersion")
+    compileOnly("com.github.Anuken.Mindustry:core:$mindustryVersion")
 
     // If you have Masatomo.jar locally, place it in a 'libs/' folder and uncomment below:
-    // compileOnly fileTree(dir: 'libs', include: ['*.jar'])
+    // compileOnly(fileTree(mapOf("dir" to "libs", "include" to listOf("*.jar"))))
 }
 
-tasks.withType(JavaCompile) {
+tasks.withType<JavaCompile> {
     options.encoding = "UTF-8"
 }
 
-jar {
-    archiveFileName = "${project.name}-desktop.jar"
-    from {
-        configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) }
-    }
+tasks.jar {
+    archiveFileName.set("${project.name}-desktop.jar")
+    from(configurations.runtimeClasspath.get().map { if (it.isDirectory) it else zipTree(it) })
     from("assets/") {
-        include "**";
+        include("**")
     }
 }
