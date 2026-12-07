@@ -4,7 +4,7 @@ author: "deuzaoliveira759-cyber"
 main: "resonanceaddon.ResonanceMod"
 description: "Adds custom Resonance blocks utilizing Masatomo as a dependency."
 version: "1.0"
-minGameVersion: "146"
+minGameVersion: "160"
 java: true
 
 dependencies: [
