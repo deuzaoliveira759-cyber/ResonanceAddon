@@ -1,7 +1,7 @@
 name: "resonance-addon"
 displayName: "Resonance Addon"
 author: "deuzaoliveira759-cyber"
-main: "resonancemod.ResonanceMod"
+main: "resonanceaddon.ResonanceAddon"
 description: "Adds custom Resonance blocks utilizing Masatomo as a dependency."
 version: "1.0"
 minGameVersion: "160"
