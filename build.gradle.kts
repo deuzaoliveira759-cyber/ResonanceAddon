@@ -33,5 +33,5 @@ jar {
     }
     from("assets/") {
         include "**"
-    }
+    };
 }
