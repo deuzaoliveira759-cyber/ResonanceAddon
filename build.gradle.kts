@@ -32,6 +32,6 @@ jar {
         configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) }
     }
     from("assets/") {
-        include "**"
-    };
+        include "**";
+    }
 }
