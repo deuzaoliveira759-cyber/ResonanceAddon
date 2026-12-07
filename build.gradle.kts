@@ -7,20 +7,19 @@ targetCompatibility = 17
 
 repositories {
     mavenCentral()
-    maven { url "https://githubusercontent.com" }
     maven { url "https://jitpack.io" }
 }
 
 ext {
-    mindustryVersion = 'v160'
+    mindustryVersion = 'v146'
 }
 
 dependencies {
     compileOnly "com.github.Anuken.Arc:arc-core:$mindustryVersion"
     compileOnly "com.github.Anuken.Mindustry:core:$mindustryVersion"
-    
-    // Pulls Masatomo via JitPack if its repository is public/tagged
-    compileOnly "com.github.grapeleaf:Masatomo:main-SNAPSHOT"
+
+    // If you have Masatomo.jar locally, place it in a 'libs/' folder and uncomment below:
+    // compileOnly fileTree(dir: 'libs', include: ['*.jar'])
 }
 
 tasks.withType(JavaCompile) {
